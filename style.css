@@ -1,0 +1,259 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800&family=Rajdhani:wght@400;600;700&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #080a12;
+  color: white;
+  font-family: 'Rajdhani', sans-serif;
+  overflow-x: hidden;
+}
+
+.background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 15% 30%, #003e5070, transparent 35%),
+    radial-gradient(circle at 85% 75%, #5a103b70, transparent 35%),
+    linear-gradient(135deg, #080a12, #101626);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(#59f3ff12 1px, transparent 1px),
+    linear-gradient(90deg, #59f3ff12 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+header, footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 7%;
+  font-family: Orbitron, sans-serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+header {
+  border-bottom: 1px solid #ffffff18;
+}
+
+.logo {
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.logo span {
+  color: #ff3f81;
+}
+
+.status {
+  color: #5dffad;
+}
+
+main {
+  min-height: 75vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 50px 20px;
+}
+
+.eyebrow {
+  color: #59f3ff;
+  letter-spacing: 4px;
+  font: 11px Orbitron, sans-serif;
+}
+
+h1 {
+  font: 800 clamp(40px, 8vw, 78px)/1 Orbitron, sans-serif;
+  margin: 25px 0 15px;
+  letter-spacing: -3px;
+}
+
+h1 span {
+  color: transparent;
+  -webkit-text-stroke: 1px #59f3ff;
+}
+
+.subtitle {
+  color: #9baabd;
+  font-size: 18px;
+  margin-bottom: 35px;
+}
+
+.panel {
+  width: min(100%, 530px);
+  padding: 25px;
+  background: #101827e8;
+  border: 1px solid #59f3ff66;
+  box-shadow: 0 0 45px #00d9ff18;
+}
+
+.panel-heading {
+  display: flex;
+  justify-content: space-between;
+  font: 10px Orbitron, sans-serif;
+  letter-spacing: 1px;
+  color: #91a6ba;
+}
+
+.encrypted {
+  color: #59f3ff;
+}
+
+.scanner {
+  width: 105px;
+  height: 105px;
+  border: 2px solid #59f3ff;
+  border-radius: 50%;
+  margin: 35px auto 15px;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 30px #59f3ff35;
+  animation: glow 2s infinite alternate;
+}
+
+.question {
+  font: 45px Orbitron, sans-serif;
+  color: #59f3ff;
+}
+
+h3 {
+  font: 12px Orbitron, sans-serif;
+  letter-spacing: 2px;
+}
+
+.waiting {
+  color: #8294a8;
+}
+
+button {
+  width: 100%;
+  padding: 18px;
+  margin-top: 15px;
+  background: #59f3ff;
+  border: none;
+  color: #061016;
+  font: 800 16px Orbitron, sans-serif;
+  letter-spacing: 3px;
+  cursor: pointer;
+  transition: .25s;
+}
+
+button:hover {
+  background: white;
+  box-shadow: 0 0 30px #59f3ff80;
+  transform: translateY(-3px);
+}
+
+button span {
+  float: right;
+}
+
+.profile {
+  display: none;
+  margin-top: 25px;
+  border-top: 1px solid #59f3ff55;
+  padding-top: 20px;
+  text-align: left;
+  animation: reveal .5s ease;
+}
+
+.verified {
+  color: #5dffad;
+  font: 11px Orbitron, sans-serif;
+  margin-bottom: 18px;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.detail {
+  padding: 15px;
+  background: #ffffff09;
+  border: 1px solid #ffffff15;
+}
+
+.detail small {
+  display: block;
+  color: #8294a8;
+  font: 9px Orbitron, sans-serif;
+  margin-bottom: 8px;
+}
+
+.detail strong {
+  font-size: 21px;
+}
+
+.disclaimer {
+  font-size: 10px;
+  color: #8294a8;
+  margin-top: 15px;
+}
+
+.micro {
+  margin-top: 18px;
+  color: #62758a;
+  font: 9px Orbitron, sans-serif;
+}
+
+.warning {
+  color: #ff568d;
+  font: 600 11px Orbitron, sans-serif;
+  letter-spacing: 2px;
+  margin-top: 30px;
+}
+
+footer {
+  color: #8294a8;
+  border-top: 1px solid #ffffff18;
+  font-size: 9px;
+}
+
+@keyframes glow {
+  from { box-shadow: 0 0 10px #59f3ff30; }
+  to { box-shadow: 0 0 35px #59f3ff80; }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media(max-width: 500px) {
+  header, footer {
+    padding: 20px 5%;
+    font-size: 8px;
+  }
+
+  .panel {
+    padding: 18px;
+  }
+
+  .detail strong {
+    font-size: 18px;
+  }
+}
