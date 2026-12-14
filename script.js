@@ -1,17 +1,44 @@
 
-const verifyBtn = document.getElementById("verifyBtn");
-const profile = document.getElementById("profile");
+document.addEventListener("DOMContentLoaded", function () {
 
-verifyBtn.addEventListener("click", function() {
+  const button = document.getElementById("verifyBtn");
+  const profile = document.getElementById("profile");
 
-  profile.style.display = "block";
+  profile.style.display = "none";
 
-  verifyBtn.innerHTML =
-    "✓ VERIFIED (DEMO) <span>↗</span>";
+  button.addEventListener("click", function () {
 
-  verifyBtn.disabled = true;
+    profile.innerHTML = `
+      <div class="verified">✓ VERIFICATION COMPLETE</div>
 
-  verifyBtn.style.opacity = "0.75";
-  verifyBtn.style.cursor = "default";
+      <div class="details">
+        <div class="detail">
+          <small>NAME</small>
+          <strong>Taha Arif</strong>
+        </div>
+
+        <div class="detail">
+          <small>DOMICILE</small>
+          <strong>Narowal</strong>
+        </div>
+
+        <div class="detail">
+          <small>RESIDENCE</small>
+          <strong>Islamabad</strong>
+        </div>
+
+        <div class="detail">
+          <small>AGE</small>
+          <strong>18</strong>
+        </div>
+      </div>
+    `;
+
+    profile.style.display = "block";
+
+    button.innerHTML = "✓ VERIFIED";
+    button.disabled = true;
+
+  });
 
 });
